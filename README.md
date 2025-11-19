@@ -49,6 +49,7 @@ After the initial commit, add the remote and push:
 
 ```bash
 git remote add origin <YOUR_GITHUB_REPO_URL>
+git branch -M main
 git push -u origin main
 ```
 
@@ -62,3 +63,42 @@ Example tags you can create:
 ```bash
 git tag v0.1.0
 git push origin v0.1.0
+```
+
+## Local Build & Test Pipeline
+
+This repo includes a very small, example "pipeline" script at `scripts/build_and_test.sh` that simulates a typical CI job.
+
+To run it locally on Linux, macOS, WSL, or Git Bash:
+
+```bash
+bash scripts/build_and_test.sh
+```
+
+The script currently:
+
+- Prints basic environment information (shell, working directory, Git version).
+- Runs placeholder "static checks".
+- Runs placeholder "tests".
+
+You can extend this script with:
+
+- Linting and formatting commands.
+- Unit or integration test commands.
+- Security or quality scans.
+
+## Branch & PR Demo
+
+This repository is also used to demonstrate a simple Git workflow:
+
+- `dev` is created from `main` and pushed to GitHub.
+- A feature branch (for example, `feature/readme-update`) is created from `dev`.
+- Changes like this section are committed on the feature branch.
+- The feature branch is pushed and merged back via Pull Request (PR).
+
+This gives practice with:
+
+- Branch creation and management.
+- Remote tracking branches.
+- Pull request reviews and merges.
+- Tagging key milestones on the `main` branch.
